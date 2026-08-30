@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasyakuran Pingitan &amp; Khitanan — Adat Muna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-950:#33101C;
+    --maroon-900:#4A1729;
+    --maroon-800:#6B2338;
+    --maroon-700:#832B44;
+    --rose-600:#A8455B;
+    --gold-600:#B08A47;
+    --gold-500:#C6A15B;
+    --gold-300:#E4CE9C;
+    --cream-100:#F8EFE1;
+    --cream-50:#FFFBF4;
+    --ink-900:#2A1A1E;
+    --ink-600:#5C4A4E;
+    --max-w:700px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream-100);
+    color:var(--ink-900);
+    font-family:'Jost',sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  body.opened{overflow:auto;}
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--maroon-800);
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:.7rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold-600);
+    font-weight:500;
+  }
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:0 26px;position:relative;}
+  a{color:inherit;}
+
+  body{
+    background-image: radial-gradient(circle at 1px 1px, rgba(107,35,56,.07) 1px, transparent 1px);
+    background-size: 26px 26px;
+    animation: drift 40s linear infinite;
+  }
+  @keyframes drift{ from{background-position:0 0;} to{background-position:260px 260px;} }
+
+  .weave{display:flex;justify-content:center;align-items:center;margin:38px auto;opacity:0;transform:scaleX(.7);transition:opacity .8s ease, transform .8s ease;}
+  .weave.in{opacity:.95;transform:scaleX(1);}
+  .weave svg .shimmer{ stroke-dasharray:6 4; animation:shimmerMove 3.2s linear infinite; }
+  @keyframes shimmerMove{ to{ stroke-dashoffset:-40; } }
+
+  /* ================= COVER / GERBANG ================= */
+  #cover{
+    position:fixed; inset:0; z-index:999;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(140% 90% at 50% 0%, rgba(198,161,91,.22), transparent 55%),
+      linear-gradient(175deg, var(--maroon-950) 0%, var(--maroon-900) 45%, var(--maroon-800) 100%);
+    transition:opacity .9s ease, visibility .9s ease;
+    padding:22px;
+    overflow:hidden;
+  }
+  #cover.hide{opacity:0; visibility:hidden; pointer-events:none;}
+
+  .particle{
+    position:absolute; bottom:-10%;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--gold-300), transparent 70%);
+    opacity:.8;
+    animation-name: floatUp;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+    pointer-events:none;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) scale(1); opacity:0; }
+    10%{ opacity:.9; }
+    90%{ opacity:.5; }
+    100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) scale(.4); opacity:0; }
+  }
+
+  .cover-frame{
+    position:relative;
+    width:100%; max-width:420px;
+    border:1px solid rgba(228,206,156,.55);
+    padding:44px 26px;
+    text-align:center;
+    color:var(--cream-50);
+    opacity:0;
+    animation: frameIn 1s .15s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes frameIn{ from{ opacity:0; transform:translateY(14px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+
+  .cover-frame::before,.cover-frame::after,
+  .cover-frame .corner-tl,.cover-frame .corner-br{
+    content:""; position:absolute; width:26px; height:26px;
+    border:1.5px solid var(--gold-300);
+  }
+  .cover-frame::before{ top:-9px; left:-9px; border-right:none; border-bottom:none; }
+  .cover-frame::after{ bottom:-9px; right:-9px; border-left:none; border-top:none; }
+  .cover-frame .corner-tl{ top:-9px; right:-9px; border-left:none; border-bottom:none; }
+  .cover-frame .corner-br{ bottom:-9px; left:-9px; border-right:none; border-top:none; }
+
+  .cover-ornament{margin:0 auto 18px; display:block; animation: gentleSpin 10s ease-in-out infinite; transform-origin:center; filter:drop-shadow(0 0 6px rgba(228,206,156,.4));}
+  @keyframes gentleSpin{ 0%,100%{ transform:rotate(-4deg) scale(1);} 50%{ transform:rotate(4deg) scale(1.06);} }
+
+  .cover-kicker{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-300);
+    opacity:0; animation:fadeUp .7s .35s ease forwards;}
+  .cover-title{margin-top:10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--cream-100);letter-spacing:.02em;
+    opacity:0; animation:fadeUp .7s .5s ease forwards;}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .cover-divider{margin:20px auto;width:0;height:1px;background:var(--gold-500);position:relative; animation: growLine .9s .7s cubic-bezier(.3,.8,.3,1) forwards;}
+  @keyframes growLine{ from{width:0;} to{width:70px;} }
+  .cover-divider::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.5rem;color:var(--gold-300);background:var(--maroon-900);padding:0 6px;
+    opacity:0; animation:fadeUp .5s 1.4s ease forwards;}
+
+  .cover-name{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:clamp(2rem,9vw,2.6rem);
+    background:linear-gradient(180deg,#FBEFD2,var(--gold-500));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1.2;
+    opacity:0; animation:fadeUp .8s .9s ease forwards;
+  }
+  .cover-sub{margin-top:8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300);
+    opacity:0; animation:fadeUp .8s 1.1s ease forwards;}
+  .cover-to{margin-top:28px;font-size:.8rem;color:var(--cream-100);
+    opacity:0; animation:fadeUp .8s 1.3s ease forwards;}
+  .cover-to .name{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--cream-50);margin-top:4px;}
+
+  .open-btn{
+    margin-top:30px;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 30px;
+    background:linear-gradient(180deg,var(--gold-300),var(--gold-600));
+    color:var(--maroon-950);
+    border:none; border-radius:2px;
+    font-family:'Jost',sans-serif; font-weight:500;
+    font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
+    cursor:pointer; position:relative; overflow:hidden;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.55), 0 0 0 0 rgba(228,206,156,.6);
+    transition:transform .25s ease, box-shadow .25s ease;
+    opacity:0; animation:fadeUp .8s 1.5s ease forwards, pulseGlow 2.6s 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{ box-shadow:0 12px 26px -12px rgba(0,0,0,.55), 0 0 0 0 rgba(228,206,156,.45); }
+    50%{ box-shadow:0 12px 26px -12px rgba(0,0,0,.55), 0 0 0 9px rgba(228,206,156,0); }
+  }
+  .open-btn:hover{transform:translateY(-2px);}
+  .open-btn svg{width:15px;height:15px;}
+  .cover-date{margin-top:16px;font-size:.72rem;letter-spacing:.08em;color:var(--gold-300);opacity:0;animation:fadeUp .8s 1.65s ease forwards;}
+
+  /* ================= TOP STRIP ================= */
+  .top-strip{
+    background:linear-gradient(160deg, var(--maroon-950), var(--maroon-800));
+    color:var(--cream-50);
+    padding:52px 26px 46px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .top-strip::before{
+    content:"";
+    position:absolute; inset:-40%;
+    background: repeating-conic-gradient(from 0deg, rgba(228,206,156,.06) 0deg 4deg, transparent 4deg 12deg);
+    animation: rotateBg 60s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes rotateBg{ to{ transform:rotate(360deg); } }
+  .top-strip > *{position:relative; z-index:1;}
+  .top-strip .eyebrow{color:var(--gold-300);}
+  .top-strip h1{color:var(--cream-50);font-style:italic;font-size:clamp(1.7rem,6vw,2.3rem);margin:10px 0 4px;}
+  .top-strip .sub{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold-300);letter-spacing:.04em;}
+  .top-strip .datebadge{display:inline-block;margin-top:22px;font-size:.8rem;letter-spacing:.08em;color:var(--cream-100);border:1px solid rgba(228,206,156,.5);padding:9px 20px;border-radius:2px;}
+
+  section{padding:58px 0;}
+  .center{text-align:center;}
+  .lead{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.28rem;color:var(--maroon-800);max-width:540px;margin:0 auto;}
+  .body-text{color:var(--ink-600);font-size:.96rem;}
+
+  .card{
+    background:var(--cream-50);
+    border:1px solid var(--gold-300);
+    border-radius:3px;
+    padding:36px 28px 32px;
+    box-shadow:0 22px 46px -30px rgba(59,17,32,.55);
+    position:relative;
+    transition: transform .4s ease, box-shadow .4s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 28px 54px -28px rgba(59,17,32,.6); }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--gold-300),var(--rose-600),var(--gold-300));
+    background-size:200% 100%;
+    animation: shine 4s linear infinite;
+  }
+  @keyframes shine{ to{ background-position:-200% 0; } }
+  .kicker{text-align:center;margin-bottom:6px;}
+  .kicker .eyebrow{color:var(--rose-600);}
+  .event-name{text-align:center;font-size:clamp(1.55rem,5vw,2rem);margin:8px 0 24px;}
+  .detail-row{display:flex; gap:16px; padding:15px 0; border-top:1px dashed var(--gold-300); align-items:flex-start;
+    opacity:0; transform:translateX(-10px); transition:opacity .5s ease, transform .5s ease;}
+  .card.in .detail-row{opacity:1; transform:translateX(0);}
+  .card.in .detail-row:nth-of-type(1){transition-delay:.05s;}
+  .card.in .detail-row:nth-of-type(2){transition-delay:.15s;}
+  .card.in .detail-row:nth-of-type(3){transition-delay:.25s;}
+  .detail-row:first-of-type{border-top:none;}
+  .detail-row .icon{flex:0 0 auto;width:24px;height:24px;color:var(--rose-600);margin-top:2px;}
+  .detail-row .label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-600);margin-bottom:2px;}
+  .detail-row .value{font-size:1rem;color:var(--ink-900);}
+  .maps-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:24px; padding:12px 24px;
+    background:var(--maroon-800); color:var(--cream-50)!important;
+    text-decoration:none; border-radius:2px;
+    font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .maps-btn:hover{background:var(--maroon-950); transform:translateY(-2px);}
+  .countdown{display:flex;justify-content:center;gap:10px;margin-top:28px;flex-wrap:wrap;}
+  .countdown div{min-width:62px;text-align:center;padding:10px 4px;background:var(--cream-100);border:1px solid var(--gold-300);border-radius:2px; transition:transform .15s ease;}
+  .countdown .num{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--maroon-800);display:block;font-weight:600; transition:transform .25s ease, opacity .25s ease;}
+  .countdown .unit{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-600);}
+  .tick-anim{ animation: tickPop .35s ease; }
+  @keyframes tickPop{ 0%{ transform:translateY(-6px); opacity:.3; } 100%{ transform:translateY(0); opacity:1; } }
+
+  .card.alt{background:linear-gradient(165deg, var(--maroon-800), var(--maroon-950));border:none;color:var(--cream-100);}
+  .card.alt::before{background:linear-gradient(90deg,var(--gold-300),var(--cream-50),var(--gold-300)); background-size:200% 100%;}
+  .card.alt .event-name{color:var(--cream-50);}
+  .card.alt .label{color:var(--gold-300);}
+  .card.alt .value{color:var(--cream-100);}
+  .card.alt .detail-row{border-top-color:rgba(228,206,156,.25);}
+  .card.alt .icon{color:var(--gold-300);}
+
+  .section-head{text-align:center;margin-bottom:8px;}
+  .section-head h2{font-size:clamp(1.55rem,5vw,2rem);margin-top:8px;}
+  .section-head .eyebrow{color:var(--rose-600);}
+
+  .dipingit-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px;}
+  @media(min-width:560px){.dipingit-list{grid-template-columns:1fr 1fr;}}
+  .dipingit-item{
+    position:relative; display:flex; gap:14px; align-items:flex-start;
+    background:var(--cream-50); border:1px solid var(--gold-300);
+    padding:16px 18px; border-radius:2px;
+    opacity:0; transform:translateY(14px) scale(.98);
+    transition:opacity .55s ease, transform .55s ease, box-shadow .25s ease;
+  }
+  .reveal.in .dipingit-item{opacity:1; transform:translateY(0) scale(1);}
+  .dipingit-item:nth-child(1){transition-delay:.02s;} .dipingit-item:nth-child(2){transition-delay:.08s;}
+  .dipingit-item:nth-child(3){transition-delay:.14s;} .dipingit-item:nth-child(4){transition-delay:.2s;}
+  .dipingit-item:nth-child(5){transition-delay:.26s;} .dipingit-item:nth-child(6){transition-delay:.32s;}
+  .dipingit-item:nth-child(7){transition-delay:.38s;} .dipingit-item:nth-child(8){transition-delay:.44s;}
+  .dipingit-item:nth-child(9){transition-delay:.5s;} .dipingit-item:nth-child(10){transition-delay:.56s;}
+  .dipingit-item:nth-child(11){transition-delay:.62s;} .dipingit-item:nth-child(12){transition-delay:.68s;}
+  .dipingit-item:hover{transform:translateY(-3px) scale(1)!important;box-shadow:0 16px 30px -18px rgba(59,17,32,.55);}
+  .dipingit-item .no{font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.3rem; color:var(--gold-500); line-height:1; flex:0 0 auto; min-width:26px;}
+  .dipingit-item .nm{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.14rem;color:var(--maroon-800);margin-bottom:3px;}
+  .dipingit-item .parents{font-size:.8rem;font-style:italic;color:var(--ink-600);}
+
+  .hosts{display:grid;grid-template-columns:1fr;gap:24px;margin-top:28px;}
+  @media(min-width:560px){.hosts{grid-template-columns:1fr 1fr;}}
+  .host-col{text-align:center; opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in .host-col{opacity:1; transform:translateY(0);}
+  .host-col:nth-child(1){transition-delay:.05s;} .host-col:nth-child(2){transition-delay:.2s;}
+  .host-col .name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--maroon-800);border-bottom:1px solid var(--gold-500);display:inline-block;padding-bottom:5px;margin-bottom:9px;}
+  .host-col .parent{font-size:.84rem;font-style:italic;color:var(--ink-600);}
+
+  .invitees{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;font-size:.85rem;}
+  .invitees h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--rose-600);text-align:center;border-bottom:1px dashed var(--gold-300);padding-bottom:9px;margin-bottom:6px;}
+  .invitees ul{list-style:none;padding:0;margin:0;}
+  .invitees li{padding:5px 0;color:var(--ink-600);text-align:center; transition:background .2s ease, color .2s ease;}
+  .invitees li:nth-child(odd){background:rgba(198,161,91,.07);}
+  .invitees li:hover{background:rgba(168,69,91,.12); color:var(--maroon-800);}
+
+  footer{text-align:center;padding:64px 26px 54px;background:linear-gradient(165deg, var(--maroon-950), var(--maroon-800));color:var(--cream-100); position:relative; overflow:hidden;}
+  footer::before{
+    content:""; position:absolute; inset:-30%;
+    background: repeating-conic-gradient(from 0deg, rgba(228,206,156,.05) 0deg 4deg, transparent 4deg 12deg);
+    animation: rotateBg 70s linear infinite reverse;
+  }
+  footer > *{position:relative; z-index:1;}
+  footer .lead{color:var(--gold-300);}
+  footer .thanks{margin-top:18px;font-size:.92rem;color:var(--cream-100);max-width:480px;margin-left:auto;margin-right:auto;}
+  .share-btn{
+    margin-top:28px; display:inline-flex; align-items:center; gap:8px;
+    padding:12px 26px; border:1px solid var(--gold-300); background:transparent;
+    color:var(--cream-50); border-radius:2px; font-family:'Jost',sans-serif;
+    font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .share-btn:hover{background:rgba(228,206,156,.14); transform:translateY(-2px);}
+  .footer-note{margin-top:44px;font-size:.66rem;letter-spacing:.12em;color:var(--gold-300);opacity:.75;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .dipingit-item, .host-col, .detail-row{opacity:1!important; transform:none!important; transition:none!important;}
+    html{scroll-behavior:auto;}
+    #cover{transition:none;}
+    body, .top-strip::before, footer::before, .cover-ornament, .open-btn, .weave svg .shimmer{animation:none!important;}
+    .cover-frame, .cover-kicker, .cover-title, .cover-divider, .cover-name, .cover-sub, .cover-to, .cover-date{animation:none!important; opacity:1!important;}
+    .particle{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div id="cover">
+  <div id="particles"></div>
+  <div class="cover-frame">
+    <span class="corner-tl"></span><span class="corner-br"></span>
+    <svg class="cover-ornament" width="46" height="30" viewBox="0 0 46 30" fill="none">
+      <path d="M23 2c6 5 6 12 0 17-6-5-6-12 0-17z" stroke="#E4CE9C" stroke-width="1.2"/>
+      <path d="M2 22c7-6 14-6 21 0M23 22c7-6 14-6 21 0" stroke="#C6A15B" stroke-width="1.2"/>
+    </svg>
+    <div class="cover-kicker">Tasyakuran</div>
+    <div class="cover-title">Karia — Adat Suku Muna</div>
+    <div class="cover-divider"></div>
+    <div class="cover-name">Pingitan &amp;<br>Khitanan</div>
+    <div class="cover-sub">Kel. Benua Nirae · Kec. Abeli</div>
+    <div class="cover-to">
+      Kepada Yth. Bapak/Ibu/Saudara/i
+      <span class="name" id="guestName">—</span>
+    </div>
+    <button class="open-btn" onclick="openInvitation()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>
+      Buka Undangan
+    </button>
+    <div class="cover-date">Selasa, 15 September 2026</div>
+  </div>
+</div>
+
+<!-- ================= TOP STRIP ================= -->
+<header class="top-strip reveal">
+  <div class="eyebrow">Bismillahirrahmanirrahim</div>
+  <h1>Tasyakuran Pingitan &amp; Khitanan</h1>
+  <div class="sub">Karia — Adat Suku Muna</div>
+  <div class="datebadge">Selasa, 15 September 2026 &nbsp;·&nbsp; 12.00–17.00 WITA</div>
+</header>
+
+<div class="weave" aria-hidden="true">
+  <svg width="220" height="16" viewBox="0 0 220 16">
+    <g fill="none" stroke="#C6A15B" stroke-width="1.4">
+      <polyline class="shimmer" points="0,8 8,1 16,8 24,1 32,8 40,1 48,8 56,1 64,8 72,1 80,8 88,1 96,8 104,1 112,8 120,1 128,8 136,1 144,8 152,1 160,8 168,1 176,8 184,1 192,8 200,1 208,8 216,1 220,8"/>
+      <polyline points="0,8 8,15 16,8 24,15 32,8 40,15 48,8 56,15 64,8 72,15 80,8 88,15 96,8 104,15 112,8 120,15 128,8 136,15 144,8 152,15 160,8 168,15 176,8 184,15 192,8 200,15 208,8 216,15 220,8" stroke="#A8455B"/>
+    </g>
+  </svg>
+</div>
+
+<main class="wrap">
+
+  <section class="center reveal">
+    <p class="lead">"Dengan memohon Rahmat dan Ridho Allah SWT, kami mengundang dengan hormat Bapak/ Ibu/ Sdr(i) untuk menghadiri perjamuan Tasyakuran Pingitan dan Khitanan anak/kemenakan kami."</p>
+    <p class="body-text">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Sdr(i) berkenan hadir untuk memberikan doa kepada anak‑anak kami.</p>
+  </section>
+
+  <section class="reveal" id="acara-utama">
+    <div class="card">
+      <div class="kicker"><span class="eyebrow">Acara Utama</span></div>
+      <h2 class="event-name">Abbad Nailun Nabhan, H</h2>
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div><div class="label">Hari / Tanggal</div><div class="value">Selasa, 15 September 2026</div></div>
+      </div>
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div><div class="label">Pukul</div><div class="value">12.00 – 17.00 WITA</div></div>
+      </div>
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <div><div class="label">Tempat</div><div class="value">Jalan Lalonanasi, Kel. Benua Nirae, Kec. Abeli</div></div>
+      </div>
+      <div class="center">
+        <a class="maps-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jalan%20Lalonanasi%20Kelurahan%20Benua%20Nirae%20Kecamatan%20Abeli">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          Lihat Lokasi
+        </a>
+      </div>
+      <div class="countdown" id="countdown">
+        <div><span class="num" id="cd-d">–</span><span class="unit">Hari</span></div>
+        <div><span class="num" id="cd-h">–</span><span class="unit">Jam</span></div>
+        <div><span class="num" id="cd-m">–</span><span class="unit">Menit</span></div>
+        <div><span class="num" id="cd-s">–</span><span class="unit">Detik</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="weave" aria-hidden="true">
+    <svg width="160" height="14" viewBox="0 0 160 14"><g fill="#C6A15B"><circle cx="8" cy="7" r="2"/><circle cx="32" cy="7" r="2"/><circle cx="56" cy="7" r="2"/><circle cx="80" cy="7" r="2"/><circle cx="104" cy="7" r="2"/><circle cx="128" cy="7" r="2"/><circle cx="152" cy="7" r="2"/></g></svg>
+  </div>
+
+  <section class="reveal">
+    <div class="card alt">
+      <div class="kicker"><span class="eyebrow" style="color:var(--gold-300)">Rangkaian Adat</span></div>
+      <h2 class="event-name">Acara Linda</h2>
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div><div class="label">Hari / Tanggal</div><div class="value">Senin, 14 September 2026</div></div>
+      </div>
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div><div class="label">Pukul</div><div class="value">19.00 WITA</div></div>
+      </div>
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <div><div class="label">Tempat</div><div class="value">Kediaman Kami, Jl. Lalananasi, Kel. Benua Nirae, Kec. Abeli</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="weave" aria-hidden="true">
+    <svg width="220" height="16" viewBox="0 0 220 16">
+      <g fill="none" stroke="#C6A15B" stroke-width="1.4">
+        <polyline class="shimmer" points="0,8 8,1 16,8 24,1 32,8 40,1 48,8 56,1 64,8 72,1 80,8 88,1 96,8 104,1 112,8 120,1 128,8 136,1 144,8 152,1 160,8 168,1 176,8 184,1 192,8 200,1 208,8 216,1 220,8"/>
+        <polyline points="0,8 8,15 16,8 24,15 32,8 40,15 48,8 56,15 64,8 72,15 80,8 88,15 96,8 104,15 112,8 120,15 128,8 136,15 144,8 152,15 160,8 168,15 176,8 184,15 192,8 200,15 208,8 216,15 220,8" stroke="#A8455B"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">Karia</span>
+      <h2>Putra‑Putri yang Dipingit</h2>
+      <p class="body-text" style="max-width:480px;margin:10px auto 0;">Turut disyukuri dalam rangkaian karia adat, dua belas ananda berikut yang dipingit bersama.</p>
+    </div>
+    <div class="dipingit-list">
+      <div class="dipingit-item"><div class="no">01</div><div><div class="nm">Siska Amalia Pratiwi, H, S.Kom</div><div class="parents">Anak dari Bapak Hanifa &amp; Ibu Wa Pena, S.Pd</div></div></div>
+      <div class="dipingit-item"><div class="no">02</div><div><div class="nm">Selvia, S.Pd</div><div class="parents">Anak dari Bapak La Oke &amp; Ibu Wa Runia</div></div></div>
+      <div class="dipingit-item"><div class="no">03</div><div><div class="nm">Kiki Andriani, S.Sos</div><div class="parents">Anak dari Bapak La Ndiadja &amp; Ibu Nurhayani</div></div></div>
+      <div class="dipingit-item"><div class="no">04</div><div><div class="nm">Titin, S.M</div><div class="parents">Anak dari Bapak La Daona &amp; Ibu Wa Samaria</div></div></div>
+      <div class="dipingit-item"><div class="no">05</div><div><div class="nm">Hutri Dwi Agustin</div><div class="parents">Anak dari Bapak La Oke &amp; Ibu Wa Runia</div></div></div>
+      <div class="dipingit-item"><div class="no">06</div><div><div class="nm">Fadila Andriani</div><div class="parents">Anak dari Bapak La Ndiadja &amp; Ibu Nurhayani</div></div></div>
+      <div class="dipingit-item"><div class="no">07</div><div><div class="nm">Nova</div><div class="parents">Anak dari Bapak La Sihadi &amp; Ibu Eliati</div></div></div>
+      <div class="dipingit-item"><div class="no">08</div><div><div class="nm">Putri Aulia</div><div class="parents">Anak dari Bapak La Ndoliu &amp; Ibu Ririani (Almh)</div></div></div>
+      <div class="dipingit-item"><div class="no">09</div><div><div class="nm">Hismar</div><div class="parents">Anak dari Bapak La Oke &amp; Ibu Wa Runia</div></div></div>
+      <div class="dipingit-item"><div class="no">10</div><div><div class="nm">Fita Fitriani</div><div class="parents">Anak dari Bapak La Boola &amp; Ibu Wa Ubi (Almh)</div></div></div>
+      <div class="dipingit-item"><div class="no">11</div><div><div class="nm">Hafiza Nur Fazlu, H</div><div class="parents">Anak dari Bapak Halidin &amp; Ibu Wa Ode Irmayana</div></div></div>
+      <div class="dipingit-item"><div class="no">12</div><div><div class="nm">Selva</div><div class="parents">Anak dari Bapak La Ali &amp; Ibu Wa Mula</div></div></div>
+    </div>
+  </section>
+
+  <div class="weave" aria-hidden="true">
+    <svg width="160" height="14" viewBox="0 0 160 14"><g fill="#C6A15B"><circle cx="8" cy="7" r="2"/><circle cx="32" cy="7" r="2"/><circle cx="56" cy="7" r="2"/><circle cx="80" cy="7" r="2"/><circle cx="104" cy="7" r="2"/><circle cx="128" cy="7" r="2"/><circle cx="152" cy="7" r="2"/></g></svg>
+  </div>
+
+  <section class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">Hormat Kami</span>
+      <h2>Yang Mengundang</h2>
+    </div>
+    <div class="hosts">
+      <div class="host-col"><div class="name">Hanifa</div><div class="parent">Anak dari La Minsiha (Alm) &amp; Wa Gua</div></div>
+      <div class="host-col"><div class="name">Wa Pena, S.Pd</div><div class="parent">Anak dari La Ede (Alm) &amp; Wa More (Almh)</div></div>
+    </div>
+    <div class="invitees">
+      <div>
+        <h4>Pihak Hanifa</h4>
+        <ul>
+          <li>Dr. Izlan Sentryo, M.Pd</li><li>Dr. Muh. Alim Marhadi, S.Pd., M.Pd</li><li>Jahidin, S.Si., M.Si</li>
+          <li>La Ode Sudia, H</li><li>La Ode Rifaidi, S.Sos</li><li>La Anda B, B.Sc., S.H</li>
+          <li>La Ode Tamini</li><li>La Ode Rusia</li><li>La Mui</li><li>Hamili, S.P</li>
+          <li>Awaludin Ishak, S.P</li><li>Anton</li><li>Suhartani, S.Pd.I</li><li>La Ode Ambang</li><li>Ruslin</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pihak Wa Pena</h4>
+        <ul>
+          <li>La Sainu, S.Ag., M.Pd</li><li>La Ode Lawama, SH</li><li>La Muhidi, S.E</li>
+          <li>La Nia, A.Ma., Pd</li><li>Drs. La Ode Anti</li><li>Luwuk, S.P</li><li>Gamilu, S.Pd</li>
+          <li>Subiono, S.Pd</li><li>Hameri</li><li>La Empo</li><li>Bansmail</li><li>Jumail</li>
+          <li>La Ode Haria</li><li>Faisal</li><li>Munandar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="reveal">
+  <p class="lead">"Atas kehadiran dan doanya, kami ucapkan terima kasih."</p>
+  <p class="thanks">Merupakan suatu kehormatan bagi keluarga besar kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi ananda kami.</p>
+  <button class="share-btn" onclick="shareInvite()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-3.9M8.6 13.5l6.8 3.9"/></svg>
+    Bagikan Undangan
+  </button>
+  <div class="footer-note">Tasyakuran Pingitan &amp; Khitanan · Kel. Benua Nirae, Kec. Abeli</div>
+</footer>
+
+<script>
+  // guest name via ?to=Nama
+  const params = new URLSearchParams(window.location.search);
+  const guest = params.get('to');
+  document.getElementById('guestName').textContent = guest ? decodeURIComponent(guest) : 'Bapak/Ibu/Saudara/i';
+
+  // floating gold particles in cover
+  const pcontainer = document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 3 + Math.random()*5;
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.left = Math.random()*100+'%';
+    p.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    p.style.animationDuration = (7+Math.random()*8)+'s';
+    p.style.animationDelay = (Math.random()*8)+'s';
+    pcontainer.appendChild(p);
+  }
+
+  function openInvitation(){
+    document.getElementById('cover').classList.add('hide');
+    document.body.classList.add('opened');
+  }
+
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  items.forEach(i=>io.observe(i));
+
+  document.querySelectorAll('.card').forEach(c=>{
+    const io2 = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+    }, {threshold:.2});
+    io2.observe(c);
+  });
+
+  const target = new Date('2026-09-15T12:00:00+08:00').getTime();
+  let lastVals = {d:null,h:null,m:null,s:null};
+  function tick(){
+    const diff = target - Date.now();
+    const els = {d:document.getElementById('cd-d'), h:document.getElementById('cd-h'), m:document.getElementById('cd-m'), s:document.getElementById('cd-s')};
+    if(diff <= 0){ Object.values(els).forEach(el=>el.textContent='0'); return; }
+    const vals = {
+      d: Math.floor(diff/86400000),
+      h: Math.floor((diff%86400000)/3600000),
+      m: Math.floor((diff%3600000)/60000),
+      s: Math.floor((diff%60000)/1000)
+    };
+    Object.keys(vals).forEach(k=>{
+      if(lastVals[k] !== vals[k]){
+        els[k].textContent = vals[k];
+        els[k].classList.remove('tick-anim');
+        void els[k].offsetWidth;
+        els[k].classList.add('tick-anim');
+        lastVals[k] = vals[k];
+      }
+    });
+  }
+  tick(); setInterval(tick,1000);
+
+  function shareInvite(){
+    const shareData = {
+      title: 'Tasyakuran Pingitan & Khitanan — Abbad Nailun Nabhan, H',
+      text: 'Undangan Tasyakuran Pingitan & Khitanan, Selasa 15 September 2026, di Kel. Benua Nirae, Kec. Abeli.',
+      url: window.location.href
+    };
+    if(navigator.share){ navigator.share(shareData).catch(()=>{}); }
+    else { navigator.clipboard.writeText(shareData.url); alert('Tautan undangan disalin ke clipboard.'); }
+  }
+</script>
+
+</body>
+</html>
